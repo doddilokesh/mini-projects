@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Markdown Editor</h1>
+            <div class="actions">
+                <button id="clearBtn" class="btn">Clear</button>
+                <button id="copyBtn" class="btn">Copy HTML</button>
+                <button id="downloadBtn" class="btn btn-primary">Download MD</button>
+            </div>
+        </header>
+
+        <div class="toolbar">
+            <button class="tool-btn" data-action="bold" title="Bold">B</button>
+            <button class="tool-btn" data-action="italic" title="Italic">I</button>
+            <button class="tool-btn" data-action="heading" title="Heading">H</button>
+            <button class="tool-btn" data-action="link" title="Link">🔗</button>
+            <button class="tool-btn" data-action="image" title="Image">🖼️</button>
+            <button class="tool-btn" data-action="code" title="Code">{ }</button>
+            <button class="tool-btn" data-action="list" title="List">•</button>
+            <button class="tool-btn" data-action="quote" title="Quote">"</button>
+        </div>
+
+        <div class="main">
+            <div class="editor-panel">
+                <div class="panel-header">Editor</div>
+                <textarea id="editor" placeholder="Start typing markdown here..."></textarea>
+            </div>
+
+            <div class="preview-panel">
+                <div class="panel-header">Preview</div>
+                <div id="preview" class="preview-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

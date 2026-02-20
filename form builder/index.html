@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Form Builder</h1>
+            <div class="actions">
+                <button id="clearBtn" class="btn">Clear All</button>
+                <button id="exportBtn" class="btn btn-primary">Export HTML</button>
+            </div>
+        </header>
+
+        <div class="main">
+            <aside class="sidebar">
+                <h3>Elements</h3>
+                <div class="elements">
+                    <div class="element" draggable="true" data-type="text">Text Input</div>
+                    <div class="element" draggable="true" data-type="email">Email</div>
+                    <div class="element" draggable="true" data-type="number">Number</div>
+                    <div class="element" draggable="true" data-type="textarea">Textarea</div>
+                    <div class="element" draggable="true" data-type="select">Dropdown</div>
+                    <div class="element" draggable="true" data-type="radio">Radio</div>
+                    <div class="element" draggable="true" data-type="checkbox">Checkbox</div>
+                    <div class="element" draggable="true" data-type="date">Date</div>
+                </div>
+            </aside>
+
+            <div class="canvas" id="canvas">
+                <div class="placeholder">Drag elements here to build your form</div>
+            </div>
+
+            <aside class="properties" id="properties">
+                <h3>Properties</h3>
+                <div id="propContent" class="prop-content">
+                    <p class="no-select">Select a field to edit</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

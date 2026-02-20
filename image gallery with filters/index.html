@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Sparky Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>✨ Sparky Editor</h1>
+        <p>Apply stunning filters to your photos</p>
+    </header>
+
+    <div class="container">
+        <div class="upload-section">
+            <input type="file" id="imageUpload" accept="image/*" onchange="loadImage(event)">
+            <label for="imageUpload" class="upload-btn">📷 Choose Photo</label>
+            <button onclick="resetImage()" class="btn-reset">🔄 Reset</button>
+            <button onclick="downloadImage()" class="btn-download">💾 Download</button>
+        </div>
+
+        <div class="editor-container">
+            <div class="filters-panel">
+                <h3>🎨 Filter Templates</h3>
+                <div class="filter-grid">
+                    <div class="filter-item" onclick="applyFilter('none')">
+                        <div class="filter-preview original">✨</div>
+                        <span>Original</span>
+                    </div>
+                    <div class="filter-item" onclick="applyFilter('grayscale')">
+                        <div class="filter-preview grayscale">⚫</div>
+                        <span>Grayscale</span>
+                    </div>
+                    <div class="filter-item" onclick="applyFilter('sepia')">
+                        <div class="filter-preview sepia">📜</div>
+                        <span>Sepia</span>
+                    </div>
+                    <div class="filter-item" onclick="applyFilter('vintage')">
+                        <div class="filter-preview vintage">📷</div>
+                        <span>Vintage</span>
+                    </div>
+                    <div class="filter-item" onclick="applyFilter('cool')">
+                        <div class="filter-preview cool">❄️</div>
+                        <span>Cool</span>
+                    </div>
+                    <div class="filter-item" onclick="applyFilter('warm')">
+                        <div class="filter-preview warm">🔥</div>
+                        <span>Warm</span>
+                    </div>
+                    <div class="filter-item" onclick="applyFilter('dramatic')">
+                        <div class="filter-preview dramatic">🎭</div>
+                        <span>Dramatic</span>
+                    </div>
+                    <div class="filter-item" onclick="applyFilter('vivid')">
+                        <div class="filter-preview vivid">🌈</div>
+                        <span>Vivid</span>
+                    </div>
+                    <div class="filter-item" onclick="applyFilter('noir')">
+                        <div class="filter-preview noir">🎬</div>
+                        <span>Noir</span>
+                    </div>
+                    <div class="filter-item" onclick="applyFilter('sunset')">
+                        <div class="filter-preview sunset">🌅</div>
+                        <span>Sunset</span>
+                    </div>
+                    <div class="filter-item" onclick="applyFilter('ocean')">
+                        <div class="filter-preview ocean">🌊</div>
+                        <span>Ocean</span>
+                    </div>
+                    <div class="filter-item" onclick="applyFilter('retro')">
+                        <div class="filter-preview retro">📻</div>
+                        <span>Retro</span>
+                    </div>
+                </div>
+
+                <h3>⚙️ Custom Adjustments</h3>
+                <div class="controls">
+                    <label>Brightness: <span id="brightnessValue">100</span>%</label>
+                    <input type="range" id="brightness" min="0" max="200" value="100" oninput="applyCustomFilters()">
+                    
+                    <label>Contrast: <span id="contrastValue">100</span>%</label>
+                    <input type="range" id="contrast" min="0" max="200" value="100" oninput="applyCustomFilters()">
+                    
+                    <label>Saturation: <span id="saturationValue">100</span>%</label>
+                    <input type="range" id="saturation" min="0" max="200" value="100" oninput="applyCustomFilters()">
+                    
+                    <label>Blur: <span id="blurValue">0</span>px</label>
+                    <input type="range" id="blur" min="0" max="10" value="0" oninput="applyCustomFilters()">
+                    
+                    <label>Hue Rotate: <span id="hueValue">0</span>°</label>
+                    <input type="range" id="hue" min="0" max="360" value="0" oninput="applyCustomFilters()">
+                </div>
+            </div>
+
+            <div class="canvas-panel">
+                <div class="canvas-wrapper">
+                    <canvas id="canvas"></canvas>
+                    <div id="placeholder" class="placeholder">
+                        <div class="placeholder-content">
+                            <span class="placeholder-icon">📸</span>
+                            <p>Upload a photo to start editing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

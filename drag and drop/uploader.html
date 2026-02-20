@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag & Drop File Uploader</title>
+    <link rel="stylesheet" href="uploader.css">
+</head>
+<body>
+    <div class="container">
+        <h1>File Uploader</h1>
+        <p class="subtitle">Drag and drop files or click to browse</p>
+
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📁</div>
+            <h3>Drag & Drop Files Here</h3>
+            <p>or</p>
+            <button class="browse-btn" id="browseBtn">Browse Files</button>
+            <input type="file" id="fileInput" multiple hidden>
+            <p class="file-info">Supported: Images, PDF, Documents (Max 10MB)</p>
+        </div>
+
+        <div class="files-list" id="filesList"></div>
+
+        <div class="upload-actions" id="uploadActions" style="display: none;">
+            <button class="btn btn-upload" id="uploadBtn">Upload All</button>
+            <button class="btn btn-clear" id="clearBtn">Clear All</button>
+        </div>
+
+        <div class="upload-stats" id="uploadStats" style="display: none;">
+            <div class="stat">
+                <span class="stat-label">Total Files:</span>
+                <span class="stat-value" id="totalFiles">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Total Size:</span>
+                <span class="stat-value" id="totalSize">0 KB</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Uploaded:</span>
+                <span class="stat-value" id="uploadedCount">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="uploader.js"></script>
+</body>
+</html>

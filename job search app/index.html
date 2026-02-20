@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Search App</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-briefcase"></i> Job Finder</h1>
+            <button id="theme-toggle" class="theme-btn">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search jobs...">
+                <button id="search-btn" class="search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters">
+                <select id="location-filter">
+                    <option value="">All Locations</option>
+                    <option value="remote">Remote</option>
+                    <option value="new york">New York</option>
+                    <option value="san francisco">San Francisco</option>
+                    <option value="los angeles">Los Angeles</option>
+                    <option value="chicago">Chicago</option>
+                    <option value="austin">Austin</option>
+                    <option value="seattle">Seattle</option>
+                </select>
+                
+                <select id="type-filter">
+                    <option value="">All Types</option>
+                    <option value="full-time">Full Time</option>
+                    <option value="part-time">Part Time</option>
+                    <option value="contract">Contract</option>
+                    <option value="internship">Internship</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Jobs List -->
+        <section class="jobs-section">
+            <h2><i class="fas fa-list"></i> Job Listings</h2>
+            <div id="jobs-container" class="jobs-container">
+                <!-- Jobs will be displayed here -->
+            </div>
+        </section>
+
+        <!-- Saved Jobs -->
+        <section class="saved-section">
+            <h2><i class="fas fa-bookmark"></i> Saved Jobs</h2>
+            <div id="saved-jobs" class="saved-jobs">
+                <!-- Saved jobs will be displayed here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Manager Dashboard</title>
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">📊 PM Dashboard</div>
+            <nav>
+                <a href="#" class="nav-link active" data-page="overview">Overview</a>
+                <a href="#" class="nav-link" data-page="projects">Projects</a>
+                <a href="#" class="nav-link" data-page="tasks">Tasks</a>
+                <a href="#" class="nav-link" data-page="team">Team</a>
+                <a href="#" class="nav-link" data-page="calendar">Calendar</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h1 id="pageTitle">Overview</h1>
+                <div class="header-actions">
+                    <button class="btn-primary" id="addProjectBtn">+ New Project</button>
+                </div>
+            </header>
+
+            <div class="page active" id="overviewPage">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">📁</div>
+                        <div class="stat-info">
+                            <h3>Total Projects</h3>
+                            <p class="stat-value" id="totalProjects">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">✓</div>
+                        <div class="stat-info">
+                            <h3>Completed Tasks</h3>
+                            <p class="stat-value" id="completedTasks">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">⏰</div>
+                        <div class="stat-info">
+                            <h3>Pending Tasks</h3>
+                            <p class="stat-value" id="pendingTasks">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">👥</div>
+                        <div class="stat-info">
+                            <h3>Team Members</h3>
+                            <p class="stat-value" id="teamMembers">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-projects">
+                    <h2>Recent Projects</h2>
+                    <div class="projects-list" id="recentProjects"></div>
+                </div>
+            </div>
+
+            <div class="page" id="projectsPage">
+                <div class="projects-grid" id="projectsGrid"></div>
+            </div>
+
+            <div class="page" id="tasksPage">
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <div class="tasks-list" id="tasksList"></div>
+            </div>
+
+            <div class="page" id="teamPage">
+                <button class="btn-primary" id="addMemberBtn">+ Add Member</button>
+                <div class="team-grid" id="teamGrid"></div>
+            </div>
+
+            <div class="page" id="calendarPage">
+                <div class="calendar-container">
+                    <h2>Project Timeline</h2>
+                    <div class="timeline" id="timeline"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <span class="close" id="closeProjectModal">&times;</span>
+            <h2>Add New Project</h2>
+            <form id="projectForm">
+                <input type="text" id="projectName" placeholder="Project Name" required>
+                <textarea id="projectDesc" placeholder="Description" rows="3"></textarea>
+                <input type="date" id="projectDeadline" required>
+                <select id="projectStatus">
+                    <option value="planning">Planning</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <button type="submit" class="btn-primary">Create Project</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <span class="close" id="closeTaskModal">&times;</span>
+            <h2>Add New Task</h2>
+            <form id="taskForm">
+                <input type="text" id="taskTitle" placeholder="Task Title" required>
+                <select id="taskProject" required></select>
+                <select id="taskPriority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <input type="date" id="taskDueDate" required>
+                <button type="submit" class="btn-primary">Add Task</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="memberModal">
+        <div class="modal-content">
+            <span class="close" id="closeMemberModal">&times;</span>
+            <h2>Add Team Member</h2>
+            <form id="memberForm">
+                <input type="text" id="memberName" placeholder="Name" required>
+                <input type="email" id="memberEmail" placeholder="Email" required>
+                <input type="text" id="memberRole" placeholder="Role" required>
+                <button type="submit" class="btn-primary">Add Member</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="project.js"></script>
+</body>
+</html>

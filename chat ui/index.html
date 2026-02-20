@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat UI Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Chats</h2>
+                <button id="newChatBtn" class="icon-btn">+</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search chats...">
+            </div>
+            <div id="chatList" class="chat-list"></div>
+        </aside>
+
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="user-info">
+                    <div class="avatar" id="headerAvatar"></div>
+                    <div>
+                        <h3 id="chatName">Select a chat</h3>
+                        <span id="chatStatus" class="status"></span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="searchBtn">🔍</button>
+                    <button class="icon-btn" id="callBtn">📞</button>
+                    <button class="icon-btn" id="videoBtn">📹</button>
+                    <button class="icon-btn" id="menuBtn">⋮</button>
+                </div>
+            </header>
+
+            <div id="messagesContainer" class="messages-container"></div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span><span></span><span></span>
+            </div>
+
+            <footer class="chat-footer">
+                <button class="icon-btn" id="attachBtn">📎</button>
+                <button class="icon-btn" id="emojiBtn">😊</button>
+                <div class="input-wrapper">
+                    <textarea id="messageInput" placeholder="Type a message..." rows="1"></textarea>
+                </div>
+                <button id="sendBtn" class="send-btn">
+                    <span id="sendIcon">➤</span>
+                    <span id="micIcon" style="display:none">🎤</span>
+                </button>
+            </footer>
+        </main>
+
+        <aside class="profile-panel" id="profilePanel">
+            <div class="profile-header">
+                <button id="closeProfile" class="icon-btn">✕</button>
+                <h3>Contact Info</h3>
+            </div>
+            <div class="profile-content">
+                <div class="profile-avatar" id="profileAvatar"></div>
+                <h2 id="profileName"></h2>
+                <p id="profilePhone"></p>
+                <div class="profile-section">
+                    <h4>About</h4>
+                    <p id="profileAbout"></p>
+                </div>
+                <div class="profile-section">
+                    <h4>Media</h4>
+                    <div class="media-grid" id="mediaGrid"></div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="emojiPicker" class="emoji-picker"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

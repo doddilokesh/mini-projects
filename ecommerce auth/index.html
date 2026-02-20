@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Auth Page -->
+    <div id="authPage" class="page active">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h1 class="brand">ShopHub</h1>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active">
+                    <h2>Welcome Back</h2>
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p class="switch-text">Don't have an account? <a href="#" id="showRegister">Register</a></p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form">
+                    <h2>Create Account</h2>
+                    <div class="form-group">
+                        <input type="text" id="regName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="regEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="regPassword" placeholder="Password (min 6 chars)" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="regConfirm" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                    <p class="switch-text">Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Page -->
+    <div id="shopPage" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="brand">ShopHub</h1>
+                <div class="nav-right">
+                    <span id="userName" class="user-name"></span>
+                    <button id="cartBtn" class="cart-btn">🛒 <span id="cartCount">0</span></button>
+                    <button id="logoutBtn" class="btn-logout">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <aside class="filters">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <label><input type="checkbox" value="Electronics" class="category-filter"> Electronics</label>
+                    <label><input type="checkbox" value="Clothing" class="category-filter"> Clothing</label>
+                    <label><input type="checkbox" value="Books" class="category-filter"> Books</label>
+                    <label><input type="checkbox" value="Home" class="category-filter"> Home</label>
+                </div>
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <label><input type="radio" name="price" value="all" checked class="price-filter"> All</label>
+                    <label><input type="radio" name="price" value="0-3000" class="price-filter"> ₹0 - ₹3,000</label>
+                    <label><input type="radio" name="price" value="3000-8000" class="price-filter"> ₹3,000 - ₹8,000</label>
+                    <label><input type="radio" name="price" value="8000+" class="price-filter"> ₹8,000+</label>
+                </div>
+                <button id="clearFilters" class="btn-clear">Clear Filters</button>
+            </aside>
+
+            <main class="products">
+                <div class="products-header">
+                    <h2>Products</h2>
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                </div>
+                <div id="productGrid" class="product-grid"></div>
+            </main>
+        </div>
+
+        <!-- Cart Sidebar -->
+        <div id="cartSidebar" class="cart-sidebar">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button id="closeCart" class="close-btn">✕</button>
+            </div>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">₹0.00</span>
+                </div>
+                <button id="checkoutBtn" class="btn-primary">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

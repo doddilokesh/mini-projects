@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="pomodoro.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🍅 Pomodoro Timer</h1>
+        <p class="subtitle">Stay focused and productive</p>
+
+        <div class="timer-modes">
+            <button class="mode-btn active" data-mode="pomodoro">Pomodoro</button>
+            <button class="mode-btn" data-mode="short">Short Break</button>
+            <button class="mode-btn" data-mode="long">Long Break</button>
+        </div>
+
+        <div class="timer-display">
+            <div class="time" id="timeDisplay">25:00</div>
+            <div class="progress-ring">
+                <svg width="300" height="300">
+                    <circle cx="150" cy="150" r="140" class="progress-ring-circle"></circle>
+                    <circle cx="150" cy="150" r="140" class="progress-ring-bar" id="progressBar"></circle>
+                </svg>
+            </div>
+        </div>
+
+        <div class="timer-controls">
+            <button class="control-btn start-btn" id="startBtn">Start</button>
+            <button class="control-btn reset-btn" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="settings">
+            <h3>Settings</h3>
+            <div class="setting-item">
+                <label>Pomodoro Duration (minutes):</label>
+                <input type="number" id="pomodoroTime" value="25" min="1" max="60">
+            </div>
+            <div class="setting-item">
+                <label>Short Break (minutes):</label>
+                <input type="number" id="shortBreakTime" value="5" min="1" max="30">
+            </div>
+            <div class="setting-item">
+                <label>Long Break (minutes):</label>
+                <input type="number" id="longBreakTime" value="15" min="1" max="60">
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="autoStart"> Auto-start next session
+                </label>
+            </div>
+        </div>
+
+        <div class="stats">
+            <h3>Today's Progress</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🍅</div>
+                    <div class="stat-value" id="completedPomodoros">0</div>
+                    <div class="stat-label">Pomodoros</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value" id="totalTime">0</div>
+                    <div class="stat-label">Minutes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">☕</div>
+                    <div class="stat-value" id="totalBreaks">0</div>
+                    <div class="stat-label">Breaks</div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="tasks">
+            <h3>Tasks</h3>
+            <div class="task-input">
+                <input type="text" id="taskInput" placeholder="Add a new task...">
+                <button class="add-task-btn" id="addTaskBtn">Add</button>
+            </div>
+            <div class="task-list" id="taskList"></div>
+        </div>
+    </div>
+
+    <script src="pomodoro.js"></script>
+</body>
+</html>
